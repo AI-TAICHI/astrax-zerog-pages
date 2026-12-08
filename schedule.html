@@ -160,7 +160,7 @@ main.wrap{padding-bottom:50px}
 <script>(function(){var ss=document.getElementById('ss');if(!ss)return;var big=document.getElementById('ssBig'),th=[].slice.call(ss.querySelectorAll('.thumbs img')),i=0,tm;function go(k){i=(k+th.length)%th.length;big.src=th[i].src;th.forEach(function(e,j){e.classList.toggle('on',j===i)});var bx=th[i].parentNode;bx.scrollLeft=th[i].offsetLeft-bx.clientWidth/2+th[i].clientWidth/2}th.forEach(function(e,k){e.addEventListener('click',function(){go(k);rs()})});ss.querySelector('.sp').onclick=function(){go(i-1);rs()};ss.querySelector('.sn').onclick=function(){go(i+1);rs()};function rs(){clearInterval(tm);tm=setInterval(function(){go(i+1)},4500)}go(0);rs()})();</script>
 <!-- 言語の切り替え（Google 翻訳・2026-12-07） -->
 <div class="astrax-credit" style="text-align:center;font-size:12px;color:#888;padding:18px 12px">© 2026 ASTRAX All rights reserved.</div>
-<div id="google_translate_element" style="position:absolute;top:8px;right:8px;z-index:9999;background:#fff;padding:4px 8px;border-radius:6px;box-shadow:0 1px 4px rgba(0,0,0,.3)"></div>
+<div id="google_translate_element" style="position:fixed;top:8px;right:max(8px,calc(50% - var(--w,680px)/2 + 12px));z-index:9999;background:#fff;padding:4px 8px;border-radius:6px;box-shadow:0 1px 4px rgba(0,0,0,.3)"></div>
 <script>function googleTranslateElementInit(){new google.translate.TranslateElement({pageLanguage:'ja'},'google_translate_element');}</script>
 <script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
 </body></html>
