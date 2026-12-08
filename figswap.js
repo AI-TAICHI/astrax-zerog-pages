@@ -3,12 +3,11 @@
   var RX=/(mu300_zumen|seats_[3-6])\.svg(\?.*)?$/;
   function translated(){
     var h=document.documentElement;
+    /* Google翻訳は翻訳中だけ html に translated-ltr/rtl を付け、日本語へ戻すと外す。
+       lang や クッキーは戻したあとも残るので、判定には使わない（2026-12-08 修正） */
     if(/translated-(ltr|rtl)/.test(h.className||'')) return true;
-    var m=document.cookie.match(/googtrans=\/[^\/]*\/([^;]+)/);
-    if(m && m[1]!=='ja') return true;
-    if(/translate\.goog|translate\.google/.test(location.hostname+' '+(document.referrer||''))) return true;
-    var l=(h.getAttribute('lang')||'ja').toLowerCase();
-    return l.indexOf('ja')!==0;
+    if(/translate\.goog|translate\.google/.test(location.hostname)) return true;
+    return false;
   }
   function apply(){
     var en=translated(), imgs=document.images;
