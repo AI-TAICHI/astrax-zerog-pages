@@ -1,0 +1,20 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+html,body{margin:0;padding:0;background:transparent;font-family:Arial,"Hiragino Sans",sans-serif}
+.box{box-sizing:border-box;width:100%;padding:6px 8px;background:#fff;border-radius:10px;box-shadow:0 1px 4px rgba(0,0,0,.25)}
+select{box-sizing:border-box;width:100%;font-size:14px;padding:3px 4px;border:2px solid #1a56c8;border-radius:4px;background:#fff;color:#222}
+.p{margin-top:4px;font-size:11px;color:#666;display:flex;align-items:center;gap:4px}
+.g b{font-weight:600}.g .b{color:#4285f4}.g .r{color:#ea4335}.g .y{color:#fbbc05}.g .gr{color:#34a853}
+</style></head><body><div class="box">
+<select id="s" aria-label="言語を選択 / Select language">
+<option value="ja">日本語</option><option value="en">English</option><option value="zh-CN">简体中文</option><option value="zh-TW">繁體中文</option>
+<option value="ko">한국어</option><option value="es">Español</option><option value="fr">Français</option><option value="de">Deutsch</option>
+<option value="pt">Português</option><option value="ru">Русский</option><option value="ar">العربية</option><option value="th">ไทย</option>
+<option value="vi">Tiếng Việt</option><option value="id">Bahasa Indonesia</option>
+</select>
+<div class="p">Powered by <span class="g"><b class="b">G</b><b class="r">o</b><b class="y">o</b><b class="b">g</b><b class="gr">l</b><b class="r">e</b></span> 翻訳</div>
+</div><script>
+var s=document.getElementById('s');
+s.addEventListener('change',function(){parent.postMessage({type:'translate',lang:s.value},'*');});
+window.addEventListener('message',function(e){var d=e.data;if(d&&d.type==='current'&&d.lang){for(var i=0;i<s.options.length;i++){if(s.options[i].value===d.lang){s.selectedIndex=i;}}}});
+</script></body></html>
