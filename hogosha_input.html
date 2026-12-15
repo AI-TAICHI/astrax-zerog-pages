@@ -23,6 +23,7 @@
 <div class="top"><h1>保護者承諾書（入力してPDF）</h1>
 <div class="note priv"><b>入力した内容は、この画面の中だけで処理します。サーバーには送信されません。</b>（ご自身の端末の中だけで、PDFを作ります）</div>
 <p>搭乗者が未成年の場合に必要な書類です（成人の方は不要です）。青い点線の枠に入力してください。日付は今日の日付が自動で入ります。<b>保護者の方の署名（または押印）は、印刷して手書きで行ってください。</b></p>
+<div class="note">スマートフォンでは、入力欄をタップすると画面が拡大されます。入力のあと拡大されたままのときは、二本指でつまんで縮めてください。</div>
 <div class="bar"><button class="btn" onclick="mk()">PDFを作る（印刷画面が開きます）</button></div>
 <div class="note">印刷画面で、送信先（プリンター）を<b>「PDFとして保存」</b>にすると、PDFファイルになります。保護者の署名・押印をしたものを、スキャンまたは撮影して、メールでお送りください。スマートフォンは「共有」→「プリント」または「PDFとして保存」。</div></div>
 <div class="page"><img src="forms/hogosha_20261215.png?v=1" alt="保護者承諾書"><input class="f dt" id="ky" type="text" placeholder="年" style="left:58.225%;top:14.537%;width:5.628%;height:2.142%"><input class="f dt" id="km" type="text" placeholder="月" style="left:68.182%;top:14.537%;width:4.762%;height:2.142%"><input class="f dt" id="kd" type="text" placeholder="日" style="left:78.139%;top:14.537%;width:4.762%;height:2.142%"><input class="f " id="pn" type="text" placeholder="搭乗者氏名" style="left:53.247%;top:59.373%;width:32.035%;height:2.142%"><input class="f " id="pb" type="text" placeholder="生年月日" style="left:51.515%;top:62.739%;width:33.766%;height:2.142%"><input class="f " id="gn" type="text" placeholder="保護者氏名" style="left:53.247%;top:72.226%;width:27.056%;height:2.142%"><input class="f " id="ga1" type="text" placeholder="保護者住所" style="left:53.247%;top:75.593%;width:32.035%;height:2.142%"><input class="f " id="ga2" type="text" placeholder="（続き）" style="left:44.372%;top:78.959%;width:40.909%;height:2.142%"><input class="f " id="gt" type="text" placeholder="TEL" style="left:48.160%;top:83.091%;width:37.121%;height:2.142%"></div>
@@ -35,4 +36,4 @@ function mk(){
   window.print();
 }
 (function(){var d=new Date();document.getElementById('ky').value=d.getFullYear();document.getElementById('km').value=d.getMonth()+1;document.getElementById('kd').value=d.getDate();})();
-</script><script>document.addEventListener('focusout',function(){var m=document.querySelector('meta[name=viewport]');if(!m)return;var c=m.getAttribute('content');m.setAttribute('content','width=device-width,initial-scale=1,maximum-scale=1');setTimeout(function(){m.setAttribute('content',c)},400)});</script></body></html>
+</script></body></html>

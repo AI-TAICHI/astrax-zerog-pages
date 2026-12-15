@@ -20,6 +20,7 @@ select.f{padding:0}
 <div class="top"><h1>健康診断書（本人記入欄を入力して印刷・PDF）</h1>
 <div class="note priv"><b>入力した内容は、この画面の中だけで処理します。サーバーには送信されません。</b>（ご自身の端末の中だけで、PDFを作ります）</div>
 <p>氏名・年齢・所属・生年月日・性別をあらかじめ入力して印刷し、医師にお持ちください。血圧・尿検査・問診・住所・医師氏名・印などは、医師が記入します。</p>
+<div class="note">スマートフォンでは、入力欄をタップすると画面が拡大されます。入力のあと拡大されたままのときは、二本指でつまんで縮めてください。</div>
 <div class="bar"><button class="btn" onclick="mk()">PDFを作る（印刷画面が開きます）</button></div>
 <div class="note">印刷画面で、送信先（プリンター）を<b>「PDFとして保存」</b>にすると、PDFファイルになります。そのまま印刷もできます。（スマートフォンは「共有」→「プリント」または「PDFとして保存」）<br>青い点線の枠をタップして入力します。赤い丸は、タップで選べます。</div></div>
 <div class="page"><img src="forms/kenshin.png?v=1" alt="健康診断書（本人記入欄を入力して印刷・PDF）"><input class="f" id="hn" type="text" placeholder="氏名" style="left:21.104%;top:20.505%;width:24.026%;height:3.060%" ><input class="f" id="ha" type="text" placeholder="年齢（例 42歳）" style="left:56.277%;top:20.505%;width:32.468%;height:3.060%" ><input class="f" id="hs" type="text" placeholder="所属（会社名・学校名など）" style="left:21.104%;top:24.637%;width:24.026%;height:3.060%" ><select class="f" id="era" style="left:56.710%;top:25.096%;width:9.091%;height:2.601%"><option>西暦</option><option>昭和</option><option>平成</option><option>令和</option></select><input class="f dt" id="by" type="text" placeholder="年" style="left:65.800%;top:25.096%;width:6.710%;height:2.601%" ><input class="f dt" id="bm" type="text" placeholder="月" style="left:75.541%;top:25.096%;width:4.329%;height:2.601%" ><input class="f dt" id="bd" type="text" placeholder="日" style="left:81.169%;top:25.096%;width:4.329%;height:2.601%" ><button type="button" class="opt" data-g="sex" aria-label="男" style="left:66.883%;top:29.380%;width:4.329%;height:2.448%"></button><button type="button" class="opt" data-g="sex" aria-label="女" style="left:75.325%;top:29.380%;width:4.329%;height:2.448%"></button></div>
@@ -28,4 +29,4 @@ function pick(btn){var g=btn.dataset.g;document.querySelectorAll('.opt[data-g="'
 function pickToggle(btn){var on=btn.classList.contains('on');document.querySelectorAll('.opt[data-g="'+btn.dataset.g+'"]').forEach(function(b){b.classList.remove('on')});if(!on)btn.classList.add('on');}
 document.querySelectorAll('.opt').forEach(function(b){b.addEventListener('click',function(){pickToggle(b)})});
 function mk(){window.print()}
-</script><script>document.addEventListener('focusout',function(){var m=document.querySelector('meta[name=viewport]');if(!m)return;var c=m.getAttribute('content');m.setAttribute('content','width=device-width,initial-scale=1,maximum-scale=1');setTimeout(function(){m.setAttribute('content',c)},400)});</script></body></html>
+</script></body></html>
