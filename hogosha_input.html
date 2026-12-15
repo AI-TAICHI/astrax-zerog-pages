@@ -1,0 +1,38 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>保護者承諾書（入力してPDF）</title><style>
+*{box-sizing:border-box}body{margin:0;background:#eef1f6;font-family:"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;color:#222}
+.top{max-width:820px;margin:0 auto;padding:16px 14px 0}
+.top h1{font-size:20px;margin:6px 0 8px}.note{background:#fff7e0;border:1px solid #e6c766;border-radius:8px;padding:10px 12px;font-size:14px;line-height:1.7;margin:8px 0}
+.priv{background:#e9f6ee;border-color:#8cc9a0}
+.bar{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}
+.btn{appearance:none;border:0;border-radius:8px;padding:12px 18px;font-size:16px;font-weight:700;cursor:pointer;background:#1f5fbf;color:#fff}
+.page{position:relative;width:min(100%,794px);margin:10px auto 30px;background:#fff;box-shadow:0 2px 10px #0003;aspect-ratio:924/1307;container-type:inline-size}
+.page img{position:absolute;inset:0;width:100%;height:100%;display:block}
+.f{position:absolute;border:1px dashed #6b93d6;background:#eaf2ff99;font-size:2.05cqw;padding:0 4px;color:#000;font-family:"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif}
+.cov{background:#eaf2ff}
+.f:focus{outline:2px solid #1f5fbf;background:#fff}
+.dt{text-align:center;padding:0}
+.opt,.chk{position:absolute;border:2px solid transparent;cursor:pointer;background:transparent;padding:0}
+.opt{border-radius:50%}.chk{border:1px dashed #6b93d6}
+.opt:hover{background:#1f5fbf22}.opt.on{border-color:#d00000}
+.chk.on{border-color:transparent}.chk.on::after{content:"\2713";position:absolute;left:50%;top:50%;transform:translate(-50%,-55%);color:#d00000;font-size:2.8cqw;font-weight:900;line-height:1}
+.chk.on{background:transparent}
+@page{size:A4;margin:0}
+@media print{body{background:#fff}.top,.bar{display:none!important}.page{width:210mm;height:297mm;aspect-ratio:auto;margin:0;box-shadow:none;page-break-after:always;break-after:page}.page:last-of-type{page-break-after:auto;break-after:auto}
+.f{border:0;background:transparent;font-size:3.3mm}.cov{background:#fff}.f::placeholder{color:transparent}.opt:hover{background:none}.chk{border:0}}
+</style></head><body>
+<div class="top"><h1>保護者承諾書（入力してPDF）</h1>
+<div class="note priv"><b>入力した内容は、この画面の中だけで処理します。サーバーには送信されません。</b>（ご自身の端末の中だけで、PDFを作ります）</div>
+<p>搭乗者が未成年の場合に必要な書類です（成人の方は不要です）。青い点線の枠に入力してください。日付は今日の日付が自動で入ります。<b>保護者の方の署名（または押印）は、印刷して手書きで行ってください。</b></p>
+<div class="bar"><button class="btn" onclick="mk()">PDFを作る（印刷画面が開きます）</button></div>
+<div class="note">印刷画面で、送信先（プリンター）を<b>「PDFとして保存」</b>にすると、PDFファイルになります。保護者の署名・押印をしたものを、スキャンまたは撮影して、メールでお送りください。スマートフォンは「共有」→「プリント」または「PDFとして保存」。</div></div>
+<div class="page"><img src="forms/hogosha_20261215.png?v=1" alt="保護者承諾書"><input class="f dt" id="ky" type="text" placeholder="年" style="left:58.225%;top:14.537%;width:5.628%;height:2.142%"><input class="f dt" id="km" type="text" placeholder="月" style="left:68.182%;top:14.537%;width:4.762%;height:2.142%"><input class="f dt" id="kd" type="text" placeholder="日" style="left:78.139%;top:14.537%;width:4.762%;height:2.142%"><input class="f " id="pn" type="text" placeholder="搭乗者氏名" style="left:53.247%;top:59.373%;width:32.035%;height:2.142%"><input class="f " id="pb" type="text" placeholder="生年月日" style="left:51.515%;top:62.739%;width:33.766%;height:2.142%"><input class="f " id="gn" type="text" placeholder="保護者氏名" style="left:53.247%;top:72.226%;width:27.056%;height:2.142%"><input class="f " id="ga1" type="text" placeholder="保護者住所" style="left:53.247%;top:75.593%;width:32.035%;height:2.142%"><input class="f " id="ga2" type="text" placeholder="（続き）" style="left:44.372%;top:78.959%;width:40.909%;height:2.142%"><input class="f " id="gt" type="text" placeholder="TEL" style="left:48.160%;top:83.091%;width:37.121%;height:2.142%"></div>
+<script>
+function mk(){
+  var miss=[];
+  if(!document.getElementById('pn').value.trim())miss.push('搭乗者氏名');
+  if(!document.getElementById('gn').value.trim())miss.push('保護者氏名');
+  if(miss.length&&!confirm('次が未入力です：'+miss.join('、')+'\nこのままPDFを作りますか？'))return;
+  window.print();
+}
+(function(){var d=new Date();document.getElementById('ky').value=d.getFullYear();document.getElementById('km').value=d.getMonth()+1;document.getElementById('kd').value=d.getDate();})();
+</script></body></html>
