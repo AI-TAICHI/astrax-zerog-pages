@@ -41,4 +41,4 @@ function mk(){
   window.print();
 }
 (function(){var d=new Date();document.getElementById('date').value=d.getFullYear()+'年'+(d.getMonth()+1)+'月'+d.getDate()+'日';})();
-</script></body></html>
+</script><script>document.addEventListener('focusout',function(){var m=document.querySelector('meta[name=viewport]');if(!m)return;var c=m.getAttribute('content');m.setAttribute('content','width=device-width,initial-scale=1,maximum-scale=1');setTimeout(function(){m.setAttribute('content',c)},400)});</script></body></html>

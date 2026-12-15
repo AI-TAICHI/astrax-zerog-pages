@@ -28,4 +28,4 @@ function pick(btn){var g=btn.dataset.g;document.querySelectorAll('.opt[data-g="'
 function pickToggle(btn){var on=btn.classList.contains('on');document.querySelectorAll('.opt[data-g="'+btn.dataset.g+'"]').forEach(function(b){b.classList.remove('on')});if(!on)btn.classList.add('on');}
 document.querySelectorAll('.opt').forEach(function(b){b.addEventListener('click',function(){pickToggle(b)})});
 function mk(){window.print()}
-</script></body></html>
+</script><script>document.addEventListener('focusout',function(){var m=document.querySelector('meta[name=viewport]');if(!m)return;var c=m.getAttribute('content');m.setAttribute('content','width=device-width,initial-scale=1,maximum-scale=1');setTimeout(function(){m.setAttribute('content',c)},400)});</script></body></html>
