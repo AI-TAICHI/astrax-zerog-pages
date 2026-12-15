@@ -17,8 +17,9 @@ select.f{padding:0}
 @media print{body{background:#fff}.top,.bar,.hide-in-print{display:none!important}.page{width:210mm;height:297mm;aspect-ratio:auto;margin:0;box-shadow:none;page-break-after:avoid}
 .f{border:0;background:transparent;font-size:3.3mm}select.f{background:#fff;-webkit-appearance:none;appearance:none}.dt{text-align:center;padding:0}.f::placeholder{color:transparent}.opt:hover{background:none}}
 @supports (-webkit-touch-callout:none){@media print{.page{height:270mm}}}
+.nav{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:4px 0 10px}.nav a{display:inline-block;padding:10px 14px;border-radius:8px;font-size:15px;font-weight:700;text-decoration:none;border:2px solid #1f5fbf;color:#1f5fbf;background:#fff}.nav a.back{background:#1f5fbf;color:#fff}.nav span{font-size:13px;color:#555}
 </style></head><body>
-<div class="top"><h1>健康診断書（本人記入欄を入力して印刷・PDF）</h1>
+<div class="top"><div class="nav"><a class="back" href="https://astrax-by-iss.wixsite.com/zero-g2/flow01">← 流れのページに戻る</a></div><div class="nav"><span>ほかの書類を入力：</span><a href="moushikomi_input.html">申込書</a><a href="kiou_input.html">既往歴申告書</a><a href="hogosha_input.html">保護者承諾書（未成年の方）</a></div><h1>健康診断書（本人記入欄を入力して印刷・PDF）</h1>
 <div class="note priv"><b>入力した内容は、この画面の中だけで処理します。サーバーには送信されません。</b>（ご自身の端末の中だけで、PDFを作ります）</div>
 <p>氏名・年齢・所属・生年月日・性別をあらかじめ入力して印刷し、医師にお持ちください。血圧・尿検査・問診・住所・医師氏名・印などは、医師が記入します。</p>
 <div class="note">スマートフォンでは、入力欄をタップすると画面が拡大されます。入力のあと拡大されたままのときは、二本指でつまんで縮めてください。</div>
@@ -30,4 +31,6 @@ function pick(btn){var g=btn.dataset.g;document.querySelectorAll('.opt[data-g="'
 function pickToggle(btn){var on=btn.classList.contains('on');document.querySelectorAll('.opt[data-g="'+btn.dataset.g+'"]').forEach(function(b){b.classList.remove('on')});if(!on)btn.classList.add('on');}
 document.querySelectorAll('.opt').forEach(function(b){b.addEventListener('click',function(){pickToggle(b)})});
 function mk(){window.print()}
-</script></body></html>
+</script><div class="top"><div class="nav"><a class="back" href="https://astrax-by-iss.wixsite.com/zero-g2/flow01">← 流れのページに戻る</a></div><div class="nav"><span>ほかの書類を入力：</span><a href="moushikomi_input.html">申込書</a><a href="kiou_input.html">既往歴申告書</a><a href="hogosha_input.html">保護者承諾書（未成年の方）</a></div></div>
+<script>document.querySelectorAll(".nav a.back").forEach(function(a){if(document.referrer&&document.referrer.indexOf(location.origin+location.pathname.replace(/[^\/]*$/,""))!==0){a.href=document.referrer}});</script>
+</body></html>
